@@ -1,10 +1,12 @@
+import Header from "../src/components/Header";
+import Hero from "../src/components/Hero";
+
 function App() {
   return (
-    <div className="bg-white text-black min-h-screen flex items-center justify-center">
-      <p className="text-2xl font-bold">
-        tailwind funcionando
-      </p>
-    </div>
+    <>
+      <Header />
+      <Hero />
+    </>
   );
 }
 
