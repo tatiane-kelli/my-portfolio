@@ -1,8 +1,16 @@
+import { useEffect } from 'react';
+import  { playHeroIntro } from "../animations/heroAnimations";
+import { playBatTransition } from "../animations/batAnimation";
+
 export default function Hero() {
+  useEffect(() => {
+    playHeroIntro();
+  }, []);
+
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center"
+      className="min-h-screen flex items-center text-white px-24 bg-gradient-to-br from-zinc-900 via-[#12080b] to-black"
     >
       <div className="ml-20 max-w-xl text-neutral-200">
         
@@ -32,6 +40,7 @@ export default function Hero() {
         <button
           id="view-projects"
           className="text-red-600 italic hover:translate-x-1 transition"
+          onClick={() => playBatTransition(() => {console.log("go to projects");})}
         >
           → View Projects
         </button>
