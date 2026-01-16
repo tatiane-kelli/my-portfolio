@@ -1,8 +1,60 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import gsap from "gsap";
 import  { playHeroIntro } from "../animations/heroAnimations";
-import { playBatTransition } from "../animations/batAnimation";
 
-export default function Hero() {
+export default function Hero({ batRef }) {
+  const container = useRef(null);
+  const glow = useRef(null);
+
+  useEffect(() => {
+    gsap.from(container.current, {
+      opacity: 0,
+      y: 40,
+      duration: 1.2,
+      ease: "power3.out",
+    });
+
+    gsap.from(glow.current, {
+      opacity: 0,
+      x: -60,
+      duration: 0.6,
+      delay: 0.8,
+      ease: "power2.out",
+    });
+  }, []);
+
+  const handleViewProjects = () => {
+    const tl = gsap.timeline();
+
+    tl.set(batRef.current, {
+      opacity: 1,
+      x: -400,
+      y: -300,
+      scale: 0.08,
+      rotate: -30,
+      filter: "blur(0px)",
+    });
+
+    tl.to(batRef.current, {
+      x: window.innerWidth + 300,
+      y: window.innerHeight + 200,
+      scale: 2.2,
+      rotate: 20,
+      duration: 1.6,
+      ease: "power2.inOut",
+    });
+
+    tl.to(
+      container.current,
+      {
+        opacity: 0,
+        duration: 0.4,
+        ease: "power2.out",
+      },
+      "-=0.8"
+    );
+  };
+  
   useEffect(() => {
     playHeroIntro();
   }, []);
@@ -10,7 +62,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center text-white px-24 bg-gradient-to-br from-zinc-900 via-[#12080b] to-black"
+      className="min-h-screen flex items-center text-white px-24 bg-gradient-to-br from-[#0a0a0a] via-[#12080b] to-black"
     >
       <div className="ml-20 max-w-xl text-neutral-200">
         
@@ -39,8 +91,24 @@ export default function Hero() {
 
         <button
           id="view-projects"
-          className="text-red-600 italic hover:translate-x-1 transition"
-          onClick={() => playBatTransition(() => {console.log("go to projects");})}
+          className="font-serifJojo
+            text-lg
+            tracking-widest
+            uppercase
+            relative
+            after:absolute
+            after:left-0
+            after:-bottom-2
+            after:w-full
+            after:h-[1px]
+            after:bg-red-700
+            after:scale-x-0
+            after:origin-left
+            after:transition-transform
+            hover:after:scale-x-100
+            transition-colors
+            hover:text-red-500"
+          onClick={handleViewProjects}
         >
           → View Projects
         </button>
