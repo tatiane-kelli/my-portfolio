@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import  { playHeroIntro } from "../animations/heroAnimations";
+import { playHeroIntro } from "../animations/heroAnimations";
 
 export default function Hero({ batRef }) {
   const container = useRef(null);
@@ -51,10 +51,10 @@ export default function Hero({ batRef }) {
         duration: 0.4,
         ease: "power2.out",
       },
-      "-=0.8"
+      "-=0.8",
     );
   };
-  
+
   useEffect(() => {
     playHeroIntro();
   }, []);
@@ -65,15 +65,9 @@ export default function Hero({ batRef }) {
       className="min-h-screen flex items-center text-white px-24 bg-gradient-to-br from-[#0a0a0a] via-[#12080b] to-black"
     >
       <div className="ml-20 max-w-xl text-neutral-200">
-        
-        <p className="text-sm mb-4 opacity-80">
-          Hi, my name is
-        </p>
+        <p className="text-sm mb-4 opacity-80">Hi, my name is</p>
 
-        <h1
-          className="text-6xl font-semibold mb-4 relative"
-          id="hero-name"
-        >
+        <h1 className="text-6xl font-semibold mb-4 relative" id="hero-name">
           Tatiane
           <span
             id="name-glow"
@@ -81,12 +75,10 @@ export default function Hero({ batRef }) {
           />
         </h1>
 
-        <p className="mb-10 opacity-80">
-          I’m a web developer.
-        </p>
+        <p className="mb-10 opacity-80">I’m a web developer.</p>
 
         <p className="text-lg italic mb-8">
-          I build immersive, animated web experiences.
+          I create immersive digital experiences.
         </p>
 
         <button
@@ -112,7 +104,6 @@ export default function Hero({ batRef }) {
         >
           → View Projects
         </button>
-
       </div>
     </section>
   );

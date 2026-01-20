@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef } from "react";
 import Header from "../src/components/Header";
 import Hero from "../src/components/Hero";
 import Bat from "./components/Bat";
