@@ -1,26 +1,42 @@
+import { NavLink } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import LanguageToggle from "./LanguageToggle";
-import { t } from "../i18n/translations";
 
 export default function Header() {
-  const { language } = useLanguage();
-  const nav = t[language]?.nav;
+  const { t } = useLanguage();
 
   return (
-    <header className="fixed top-0 left-0 w-full px-16 py-8 z-50">
-      <nav className="flex justify-end gap-12 text-xs tracking-[0.3em] uppercase text-gray-400">
-        <a href="/" className="hover:text-white transition-colors">
-          {nav.home}
-        </a>
-        <a href="/" className="hover:text-white transition-colors">
-          {nav.projects}
-        </a>
-        <a href="/" className="hover:text-white transition-colors">
-          {nav.contact}
-        </a>
+    <>
+      <header className="fixed top-0 right-0 z-40 px-16 py-8 flex gap-10 text-xs tracking-widest uppercase text-neutral-300">
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive ? "text-white" : "hover:text-white transition"
+          }
+        >
+          {t.nav.home}
+        </NavLink>
+
+        <NavLink
+          to="/projects"
+          className={({ isActive }) =>
+            isActive ? "text-white" : "hover:text-white transition"
+          }
+        >
+          {t.nav.projects}
+        </NavLink>
+
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            isActive ? "text-white" : "hover:text-white transition"
+          }
+        >
+          {t.nav.contact}
+        </NavLink>
 
         <LanguageToggle />
-      </nav>
-    </header>
+      </header>
+    </>
   );
 }

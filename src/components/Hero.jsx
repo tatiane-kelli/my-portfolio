@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { playHeroIntro } from "../animations/heroAnimations";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Hero({ batRef }) {
+  const { t } = useLanguage();
+
   const container = useRef(null);
-  const glow = useRef(null);
 
   useEffect(() => {
     gsap.from(container.current, {
@@ -13,14 +15,10 @@ export default function Hero({ batRef }) {
       duration: 1.2,
       ease: "power3.out",
     });
+  }, []);
 
-    gsap.from(glow.current, {
-      opacity: 0,
-      x: -60,
-      duration: 0.6,
-      delay: 0.8,
-      ease: "power2.out",
-    });
+  useEffect(() => {
+    playHeroIntro();
   }, []);
 
   const handleViewProjects = () => {
@@ -55,35 +53,24 @@ export default function Hero({ batRef }) {
     );
   };
 
-  useEffect(() => {
-    playHeroIntro();
-  }, []);
-
   return (
     <section
       id="home"
       className="min-h-screen flex items-center text-white px-24 bg-gradient-to-br from-[#0a0a0a] via-[#12080b] to-black"
     >
-      <div className="ml-20 max-w-xl text-neutral-200">
-        <p className="text-sm mb-4 opacity-80">Hi, my name is</p>
+      <div ref={container} className="ml-20 max-w-xl text-neutral-200">
+        <p className="text-sm mb-4 opacity-80">{t.hero.intro}</p>
 
-        <h1 className="text-6xl font-semibold mb-4 relative" id="hero-name">
-          Tatiane
-          <span
-            id="name-glow"
-            className="absolute left-0 top-1/2 h-[2px] w-full bg-red-700 opacity-0"
-          />
-        </h1>
+        <h1 className="text-6xl font-semibold mb-4">Tatiane</h1>
 
-        <p className="mb-10 opacity-80">I’m a web developer.</p>
+        <p className="mb-10 opacity-80">{t.hero.role}</p>
 
-        <p className="text-lg italic mb-8">
-          I create immersive digital experiences.
-        </p>
+        <p className="text-lg italic mb-8">{t.hero.tagline}</p>
 
         <button
           id="view-projects"
-          className="font-serifJojo
+          className="
+            font-serifJojo
             text-lg
             tracking-widest
             uppercase
@@ -99,10 +86,11 @@ export default function Hero({ batRef }) {
             after:transition-transform
             hover:after:scale-x-100
             transition-colors
-            hover:text-red-500"
+            hover:text-red-500
+          "
           onClick={handleViewProjects}
         >
-          → View Projects
+          → {t.hero.cta}
         </button>
       </div>
     </section>

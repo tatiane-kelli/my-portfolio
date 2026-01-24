@@ -1,18 +1,16 @@
-import { useRef } from "react";
-import Header from "../src/components/Header";
-import Hero from "../src/components/Hero";
-import Bat from "./components/Bat";
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Contact from "./pages/Contact";
+import Header from "./components/Header";
 
-function App() {
-  const batRef = useRef(null);
-
+export default function App() {
   return (
     <>
       <Header />
-      <Hero batRef={batRef} />
-      <Bat batRef={batRef} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
     </>
   );
 }
-
-export default App;
