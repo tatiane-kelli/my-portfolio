@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { NavLink } from "react-router-dom";
 import gsap from "gsap";
 import { playHeroIntro } from "../animations/heroAnimations";
 import { useLanguage } from "../context/LanguageContext";
@@ -67,9 +68,10 @@ export default function Hero({ batRef }) {
 
         <p className="text-lg italic mb-8">{t.hero.tagline}</p>
 
-        <button
-          id="view-projects"
-          className="
+        <NavLink to="/projects">
+          <button
+            id="view-projects"
+            className="
             font-serifJojo
             text-lg
             tracking-widest
@@ -88,10 +90,11 @@ export default function Hero({ batRef }) {
             transition-colors
             hover:text-red-500
           "
-          onClick={handleViewProjects}
-        >
-          → {t.hero.cta}
-        </button>
+            onClick={handleViewProjects}
+          >
+            → {t.hero.cta}
+          </button>
+        </NavLink>
       </div>
     </section>
   );
